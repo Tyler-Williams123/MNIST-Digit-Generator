@@ -1,6 +1,4 @@
 import torch
-from torchvision import transforms, datasets
-from torch.utils.data import DataLoader
 from matplotlib import pyplot as plt
 
 device = "cuda" if torch.cuda.is_available() else "cpu"

@@ -3,7 +3,6 @@ import diffusion
 from model import NoisePredictor
 from torchvision import transforms, datasets
 from torch.utils.data import DataLoader
-from matplotlib import pyplot as plt
 
 batchSize = 128
 lossFunction = torch.nn.MSELoss()
