@@ -25,4 +25,4 @@ clean = (clean + 1) / 2 #transform from [-1, 1] to [0, 1] for visualization
 plt.imshow(clean[0].cpu().detach().numpy().squeeze(0), cmap='gray') #had to detach grad required tensor
 plt.title(f"Generated Image for Label: {labels.item()}")
 plt.axis('off')
-plt.show()
+plt.savefig("generated_image.png")
