@@ -1,3 +1,5 @@
+import os
+import sys
 import model
 from DDIMSampler import sample_ddim
 import torch
@@ -7,7 +9,9 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 
 batchSize = 1
 generationModel = model.NoisePredictor(1000)
-generationModel.load_state_dict(torch.load("model.pth"))
+base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+model_path = os.path.join(base_dir, "model.pth")
+generationModel.load_state_dict(torch.load(model_path, map_location=device))
 generationModel.eval().to(device)
 
 labels = torch.randint(0, 10, (1,))
